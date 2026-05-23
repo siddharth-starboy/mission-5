@@ -226,6 +226,98 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
     }
+    /* === 12. Chatbot ================================ */
+    #chatbot-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 320px;
+      max-height: 450px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: rgba(4, 21, 45, 0.6);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+      overflow: hidden;
+      font-family: var(--font-body);
+    }
+    #chatbot-header {
+      padding: 1rem;
+      background: rgba(0, 212, 255, 0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-align: center;
+      text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+    }
+    #chatbot-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      min-height: 250px;
+    }
+    .chat-msg {
+      max-width: 85%;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+      color: #020c18;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    #chatbot-input-area {
+      display: flex;
+      padding: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.2);
+    }
+    #chatbot-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      padding: 0.5rem;
+      outline: none;
+    }
+    #chatbot-input::placeholder { color: rgba(255,255,255,0.4); }
+    #chatbot-send {
+      background: transparent;
+      color: var(--accent-primary);
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    #chatbot-send:hover {
+      color: #fff;
+      text-shadow: 0 0 10px var(--accent-primary);
+    }
+    @media (max-width: 400px) {
+      #chatbot-container {
+        width: calc(100% - 2rem);
+        bottom: 1rem;
+        right: 1rem;
+      }
+    }
   </style>
   <!-- Three.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -303,7 +395,20 @@
     <p>Siddharth Bhyri © 2026</p>
   </footer>
 
+  <!-- Chatbot UI -->
+  <div id="chatbot-container">
+    <div id="chatbot-header">AI Assistant</div>
+    <div id="chatbot-messages"></div>
+    <div id="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask something..." aria-label="Chat input" />
+      <button id="chatbot-send" aria-label="Send message">Send</button>
+    </div>
+  </div>
+
   <!-- 3D Background -->
   <script src="bg.js"></script>
+  
+  <!-- Chatbot Script -->
+  <script src="chatbot.js"></script>
 </body>
 </html>
