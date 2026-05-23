@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddharth Bhyri — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* === 1. CSS Reset ================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    ul { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    button { border: none; cursor: pointer; background: none; font: inherit; }
+
+    /* === 2. CSS Custom Properties (:root) =========== */
+    :root {
+      --bg-base: #020c18;
+      --bg-layer: #04152d;
+      --glass-bg: rgba(0, 180, 255, 0.05);
+      --glass-border: rgba(0, 210, 255, 0.14);
+      --glass-border-hover: rgba(0, 210, 255, 0.32);
+      --accent-primary: #00d4ff;
+      --accent-secondary: #0077ff;
+      --text-primary: #e0f7ff;
+      --text-muted: #4a8a9e;
+      --glow: rgba(0, 212, 255, 0.32);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --nav-h: 70px;
+    }
+
+    /* === 3. Base & Typography ======================= */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+    h3 { font-size: 1.2rem; }
+
+    /* === 4. Layout Utilities ======================== */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0; }
+    .section-title { position: relative; display: inline-block; margin-bottom: 3rem; }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 2px;
+    }
+
+    /* === 5. Background & Decorative Blobs =========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(0, 120, 200, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 90% 10%, rgba(0, 200, 255, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 40% at 50% 90%, rgba(0, 80, 180, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 80% at 50% 50%, rgba(2, 12, 24, 1) 40%, transparent 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .blob-1 { width: 420px; height: 420px; top: -120px; left: -100px; background: rgba(0, 180, 255, 0.22); }
+    .blob-2 { width: 350px; height: 350px; bottom: 10%; right: -80px; background: rgba(0, 100, 255, 0.18); }
+
+    /* === 6. Glass base ============================== */
+    @supports (backdrop-filter: blur(1px)) {
+      .glass {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+      }
+    }
+    @supports not (backdrop-filter: blur(1px)) {
+      .glass {
+        background: rgba(4, 25, 55, 0.88);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      }
+    }
+
+    /* === 7. Navigation ============================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    @supports (backdrop-filter: blur(1px)) {
+      nav { background: rgba(2, 12, 24, 0.6); backdrop-filter: blur(24px) saturate(150%); }
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--accent-primary); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { color: var(--text-primary); transition: opacity 0.2s; position: relative; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 100%; height: 1.5px;
+      background: var(--accent-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* === 8. Hero Section ==================== */
+    #about {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+    }
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #020c18;
+      box-shadow: 0 0 0 5px var(--bg-base), 0 0 0 7px var(--accent-primary);
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .hero-text { animation: fadeSlideUp 0.8s 0.15s ease both; }
+    .hero-role { color: var(--accent-primary); font-size: 1.2rem; }
+    .hero-bio { padding: 2rem; animation: fadeSlideUp 0.8s 0.3s ease both; max-width: 600px; }
+    .hero-cta {
+      display: inline-flex;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #020c18;
+      font-weight: 700;
+      border-radius: 50px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeSlideUp 0.8s 0.45s ease both;
+    }
+    .hero-cta:hover { transform: scale(1.05); box-shadow: 0 0 32px var(--glow); }
+
+    /* === 9. Projects ======================== */
+    #projects { position: relative; z-index: 1; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+    }
+    .project-card {
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px var(--glow); border-color: var(--glass-border-hover); }
+    .project-card h3 { color: var(--accent-primary); margin-bottom: 0.5rem; }
+    
+    /* === 10. Skills ========================== */
+    #skills { position: relative; z-index: 1; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .skill-card { padding: 1.5rem; }
+    .skill-row { margin-bottom: 1rem; }
+    .skill-name { font-size: 0.9rem; margin-bottom: 0.3rem; display: block; }
+    .skill-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); width: 0; animation: fillBar 1s forwards ease-out; }
+
+    /* === 11. Footer ================================= */
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--glass-border); position: relative; z-index: 1; }
+
+    /* === Animations ================= */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fillBar {
+      to { width: var(--target); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+  </style>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Three.js GLTFLoader addon -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#about" class="nav-logo">SB.</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="container hero-inner">
+        <div class="avatar">SB</div>
+        <div class="hero-text">
+          <h1>Hi, I'm Siddharth Bhyri</h1>
+          <p class="hero-role">Student & Aspiring Developer</p>
+        </div>
+        <div class="glass hero-bio">
+          <p>I'm a passionate student who loves exploring technology, building cool projects, and learning something new every day.</p>
+        </div>
+        <a href="#projects" class="hero-cta">View My Work</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card glass">
+            <h3>SmartBot</h3>
+            <p>An intelligent chatbot using NLP.</p>
+          </div>
+          <div class="project-card glass">
+            <h3>Online Car</h3>
+            <p>Web-based car browsing and booking platform.</p>
+          </div>
+          <div class="project-card glass">
+            <h3>Games</h3>
+            <p>A collection of mini-games.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card glass">
+            <h3>Frontend</h3>
+            <div class="skill-row">
+              <span class="skill-name">HTML & CSS</span>
+              <div class="skill-bar"><div class="skill-fill" style="--target: 90%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Siddharth Bhyri © 2026</p>
+  </footer>
+
+  <!-- 3D Background -->
+  <script src="bg.js"></script>
+</body>
+</html>
