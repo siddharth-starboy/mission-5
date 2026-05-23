@@ -92,7 +92,7 @@ let model = null; // will be assigned once the loader callback fires
 const loader = new THREE.GLTFLoader();
 
 loader.load(
-  './Walking character.glb',   // ← replace with the actual path, e.g. './models/robot.glb'
+  './Walking%20character.glb',   // ← replace with the actual path, e.g. './models/robot.glb'
 
   // ── onLoad callback ─────────────────────────────────────────────────────
   function (gltf) {
